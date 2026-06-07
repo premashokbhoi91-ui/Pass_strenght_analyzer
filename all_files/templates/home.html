@@ -1,0 +1,62 @@
+{%extends "layout.html" %}
+
+{%block content%}
+<div class="header">
+  <h1>Welcome to <span>PassCheck </span></h1>
+  <p>
+    A privacy-focused password strength analyzer that helps users
+    create strong passwords for personal and professional use.
+  </p>
+  <div class="cta">
+    <form action="{{ url_for('start_analysis') }}">
+    <button type="submit">Start Password Analysis</button>
+</form>
+  </div>
+</div>
+<div class="features">
+  <div class="feature">
+    <h3>🔍 Smart Evaluation</h3>
+    <p>Checks password length, entropy, and common attack patterns.</p>
+  </div>
+  <div class="feature">
+    <h3>🛡 Privacy Guaranteed</h3>
+    <p>No password storage, no transmission, fully client-side analysis.</p>
+  </div>
+  <div class="feature">
+    <h3>🎓 Educational</h3>
+    <p>Provides guidance to help users understand secure password practices.</p>
+  </div>
+</div>
+
+<div class="info">
+  <h2>How PassCheck Pro Works</h2>
+  <p>
+    The system follows a structured approach to ensure accurate
+    password evaluation while maintaining complete user privacy.
+  </p>
+  <div class="steps">
+    <div class="step">
+      <span>1</span>
+      <h4>Input</h4>
+      <p>User enters password securely.</p>
+    </div>
+    <div class="step">
+      <span>2</span>
+      <h4>Analysis</h4>
+      <p>Password is analyzed locally.</p>
+    </div>
+    <div class="step">
+      <span>3</span>
+      <h4>Evaluation</h4>
+      <p>Strength & risk levels calculated.</p>
+    </div>
+    <div class="step">
+      <span>4</span>
+      <h4>Feedback</h4>
+      <p>Clear recommendations provided.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">Loading Analyzer…</div>
+{%endblock content%}

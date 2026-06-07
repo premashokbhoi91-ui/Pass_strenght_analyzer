@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PassCheck Pro – Advanced Password Strength Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='main.css')}}">
+</head>
+<body>
+    <div class="navbar">
+  <div class="logo">Password Detection tool</div>
+    <div class="sub-heading">
+    {% if current_user.is_authenticated %}
+        
+        {% if request.endpoint != 'account' %}
+            <a href="{{ url_for('account') }}">Account</a>
+        {% endif %}
+        
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    {% else %}
+
+        {% if request.endpoint != 'login' %}
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+
+        {% if request.endpoint != 'register' %}
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+
+    {% endif %}
+
+  </div>
+  {% if request.endpoint != 'home' %}
+    <a class="home" href="{{ url_for('home')}}">Home</a>
+  {% endif %}
+  <div class="badge"></div>
+</div>
+{% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category,message in messages%}
+            <div class="alert alert-{{ category}}">{{ message }}</div>
+            {% endfor%}
+        {% endif %}
+{%endwith%}
+{%block content%}{% endblock %}
+
+<script src="{{ url_for('static',filename='script.js')}}"></script>
+</body>
+</html>

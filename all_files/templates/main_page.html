@@ -1,0 +1,319 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="hero">
+
+  <div class="pill">
+    ✔ 100% Private • Client-Side Analysis
+  </div>
+
+  <h1>
+    Know Your Password's
+    <span>True Strength</span>
+  </h1>
+
+  <p>
+    Advanced password analysis with breach checking,
+    entropy calculations, pattern detection,
+    and real-world attack simulations.
+  </p>
+
+</div>
+
+
+<!-- MAIN CARD -->
+<div class="card">
+
+  <h3>Enter your password to test…</h3>
+
+  <div class="input-box">
+
+    <!-- PASSWORD CONTAINER -->
+    <div class="password-container">
+
+      <input
+          type="password"
+          id="pwd"
+          placeholder="Enter your password"
+          autocomplete="off"
+      >
+
+      <!-- SHOW/HIDE PASSWORD -->
+      <button
+          type="button"
+          id="togglePwd"
+      >
+          👁
+      </button>
+
+      <!-- DROPDOWN -->
+      <div
+          id="suggestion-dropdown"
+          class="dropdown"
+      ></div>
+
+    </div>
+
+
+    <!-- GET/REMOVE SUGGESTIONS -->
+    <button
+        type="button"
+        id="suggestToggleBtn"
+    >
+        Get Suggestions
+    </button>
+
+
+    <!-- GENERATE PASSWORD BUTTON -->
+    <button
+        type="button"
+        id="generateBtn"
+        onclick="generatePasswords()"
+    >
+        Generate Strong Passwords
+    </button>
+
+
+    <!-- GENERATED PASSWORDS -->
+    <div class="generated-passwords">
+
+      <ul id="suggestions-list"></ul>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROGRESS BAR -->
+  <div class="progress">
+
+    <div id="bar"></div>
+
+  </div>
+
+
+  <!-- RESULTS -->
+  <div
+      class="result"
+      id="strengthText"
+  ></div>
+
+  <div
+      class="sub"
+      id="entropyText"
+  ></div>
+
+
+  <!-- STATS -->
+  <div class="stats">
+
+    <div class="stat">
+
+      <span>Length</span>
+
+      <h4 id="len">0</h4>
+
+    </div>
+
+    <div class="stat">
+
+      <span>Entropy</span>
+
+      <h4 id="entropy">0</h4>
+
+    </div>
+
+    <div class="stat">
+
+      <span>Patterns</span>
+
+      <h4 id="patterns">0</h4>
+
+    </div>
+
+    <div class="stat">
+
+      <span>Crack Time</span>
+
+      <h4 id="time">-</h4>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- COMPARISON SECTION -->
+<div class="section">
+
+  <h2>
+    See the Difference:
+    Password Comparison
+  </h2>
+
+  <p>
+    Compare weak and strong passwords side-by-side
+  </p>
+
+  <div class="grid">
+
+    <!-- WEAK -->
+    <div class="box weak">
+
+      <h4>Password #1 (Weak)</h4>
+
+      <input
+          type="text"
+          value="password123"
+          readonly
+      >
+
+      <div class="progress">
+
+        <div class="bar-weak"></div>
+
+      </div>
+
+      <div class="label-weak">
+        Very Weak • Score 12/100
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <span>Length</span>
+
+          <h4>11</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Entropy</span>
+
+          <h4>56.9</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Patterns</span>
+
+          <h4>1</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Crack Time</span>
+
+          <h4>&lt; 1 sec</h4>
+
+        </div>
+
+      </div>
+
+      <div class="list bad">
+
+        ❌ Commonly used password
+        <br>
+
+        ❌ Dictionary pattern detected
+        <br>
+
+        ❌ Extremely fast to crack
+
+      </div>
+
+    </div>
+
+
+    <!-- STRONG -->
+    <div class="box strong">
+
+      <h4>Password #2 (Strong)</h4>
+
+      <input
+          type="text"
+          value="Th!sIs@Very$StrongPassphrase2025"
+          readonly
+      >
+
+      <div class="progress">
+
+        <div class="bar-strong"></div>
+
+      </div>
+
+      <div class="label-strong">
+        Very Strong • Score 100/100
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <span>Length</span>
+
+          <h4>29</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Entropy</span>
+
+          <h4>176.5</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Patterns</span>
+
+          <h4>5</h4>
+
+        </div>
+
+        <div class="stat">
+
+          <span>Crack Time</span>
+
+          <h4>Centuries</h4>
+
+        </div>
+
+      </div>
+
+      <div class="list good">
+
+        ✅ Excellent length
+        <br>
+
+        ✅ High entropy
+        <br>
+
+        ✅ Resistant to brute-force attacks
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- NOTE -->
+<div class="note">
+
+  🔐 Your password never leaves your device.
+  All analysis is performed locally using
+  client-side JavaScript.
+
+</div>
+
+{% endblock content %}
